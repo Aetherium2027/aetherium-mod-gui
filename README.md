@@ -2,7 +2,9 @@
 
 Integrador de interfaces para AETHERIUM en Fabric 1.21.4 / Java 21.
 
-Versión actual: `0.2.3`.
+Versión actual: `0.2.4`.
+
+IMAGENES y PACK se declaran como integraciones opcionales: el integrador conserva sus pantallas fallback si falta alguno de ellos.
 
 - Registra rutas estables `aetherium:player/*` y `aetherium:architect/*`.
 - Abre IMAGENES para Razas, Clases y Habilidades cuando está instalado y conserva fallback si falta.
