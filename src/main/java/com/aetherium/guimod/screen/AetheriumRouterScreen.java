@@ -27,7 +27,7 @@ public final class AetheriumRouterScreen extends Screen {
                 .dimensions(centerX - 170, top + 44, 160, 32).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("MISIONES"), b -> open("aetherium:player/quests"))
                 .dimensions(centerX + 10, top + 44, 160, 32).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("CERRAR"), b -> close())
+        addDrawableChild(ButtonWidget.builder(Text.literal("CERRAR"), b -> closeToParent())
                 .dimensions(centerX - 80, top + 104, 160, 28).build());
     }
 
@@ -35,7 +35,7 @@ public final class AetheriumRouterScreen extends Screen {
         AetheriumUiBridge.open(this.client, Identifier.of(id));
     }
 
-    private void close() {
+    private void closeToParent() {
         if (this.client != null) this.client.setScreen(parent);
     }
 
