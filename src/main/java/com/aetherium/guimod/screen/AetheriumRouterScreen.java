@@ -106,6 +106,7 @@ public final class AetheriumRouterScreen extends Screen {
 
     private String architectSlug(String label) {
         return switch (label) {
+            case "MUNDOS" -> "worlds";
             case "RAZAS Y CLASES" -> "races-classes";
             case "ECONOMÍA" -> "economy";
             default -> label.toLowerCase().replace(' ', '-');
@@ -114,8 +115,12 @@ public final class AetheriumRouterScreen extends Screen {
 
     private String playerSlug(String label) {
         return switch (label) {
+            case "RAZAS" -> "races";
+            case "CLASES" -> "classes";
             case "HABILIDADES" -> "skills";
             case "MISIONES" -> "quests";
+            case "FACCIONES" -> "factions";
+            case "MUNDO" -> "world";
             default -> label.toLowerCase();
         };
     }
