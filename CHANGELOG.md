@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+- Declara IMAGENES y PACK como integraciones opcionales en los metadatos Fabric.
+- Conserva las rutas fallback si falta cualquiera de los módulos.
+
 ## 0.2.3
 - Sincroniza la versión del integrador y documenta los contratos de navegación con IMAGENES y PACK.
 - Mantiene fallback seguro y retorno a la pantalla de origen.
