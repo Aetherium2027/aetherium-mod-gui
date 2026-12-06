@@ -3,10 +3,12 @@ package com.aetherium.guimod;
 import com.aetherium.guimod.api.AetheriumUiBridge;
 import com.aetherium.guimod.screen.AetheriumCategoryScreen;
 import com.aetherium.guimod.screen.AetheriumRouterScreen;
+import com.aetherium.guimod.network.AetheriumUiPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.option.KeyBinding;
@@ -32,16 +34,15 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 parent -> new AetheriumCategoryScreen(parent, "HABILIDADES", "Revisa habilidades, requisitos y progresión."));
         AetheriumUiBridge.register("aetherium:player/quests",
                 parent -> new AetheriumCategoryScreen(parent, "MISIONES", "Tus contratos, aventuras y objetivos."));
-        ClientPlayNetworking.registerGlobalReceiver(Identifier.of("aetherium", "ui"),
-                (client, handler, buf, responseSender) -> {
-                    byte action = buf.readByte();
-                    client.execute(() -> {
-                        Identifier target = action == 2
-                                ? Identifier.of("aetherium", "architect/main")
-                                : Identifier.of("aetherium", "player/main");
-                        AetheriumUiBridge.open(client, target);
-                    });
-                });
+        PayloadTypeRegistry.playS2C().register(AetheriumUiPayload.ID, AetheriumUiPayload.CODEC);
+        ClientPlayNetworking.registerGlobalReceiver(AetheriumUiPayload.ID, (payload, context) -> {
+            context.client().execute(() -> {
+                Identifier target = payload.action() == 2
+                        ? Identifier.of("aetherium", "architect/main")
+                        : Identifier.of("aetherium", "player/main");
+                AetheriumUiBridge.open(context.client(), target);
+            });
+        });
         openKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aetherium_gui_mod.open",
                 InputUtil.Type.KEYSYM,
