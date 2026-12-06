@@ -1,5 +1,6 @@
 package com.aetherium.guimod.screen;
 
+import com.aetherium.guimod.api.AetheriumPackBridge;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -19,8 +20,10 @@ public final class AetheriumCategoryScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
-        context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
-        context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
+        if (!AetheriumPackBridge.panel(context, 22, 22, width - 44, height - 44)) {
+            context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
+            context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
+        }
         context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 42, 0xFFE6C77A);
         context.drawCenteredTextWithShadow(textRenderer, heading, width / 2, height / 2 - 32, 0xFFFFFFFF);
         context.drawCenteredTextWithShadow(textRenderer, description, width / 2, height / 2 - 8, 0xFFC9C2D8);
@@ -29,6 +32,11 @@ public final class AetheriumCategoryScreen extends Screen {
                 width / 2, height / 2 + 18, 0xFFAAA3BA);
         boolean hovered = mouseX >= width / 2 - 72 && mouseX <= width / 2 + 72
                 && mouseY >= height - 66 && mouseY <= height - 36;
+        if (AetheriumPackBridge.button(context, textRenderer, width / 2 - 72, height - 66,
+                144, 30, Text.literal("VOLVER"), false, mouseX, mouseY)) {
+            super.render(context, mouseX, mouseY, delta);
+            return;
+        }
         int edge = hovered ? 0xFFE6C77A : 0xFF665978;
         context.fill(width / 2 - 72, height - 66, width / 2 + 72, height - 36,
                 hovered ? 0xFF40334E : 0xFF222237);
