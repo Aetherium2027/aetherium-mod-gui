@@ -3,50 +3,134 @@ package com.aetherium.guimod.screen;
 import com.aetherium.guimod.api.AetheriumUiBridge;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 
 public final class AetheriumRouterScreen extends Screen {
+    private static final int GOLD = 0xFFE6C77A;
+    private static final int MUTED = 0xFFC9C2D8;
     private final Screen parent;
+    private final boolean architect;
 
     public AetheriumRouterScreen(Screen parent) {
-        super(Text.literal("AETHERIUM"));
+        this(parent, false);
+    }
+
+    public AetheriumRouterScreen(Screen parent, boolean architect) {
+        super(Text.literal(architect ? "AETHERIUM · ARQUITECTO" : "AETHERIUM"));
         this.parent = parent;
-    }
-
-    @Override
-    protected void init() {
-        int centerX = this.width / 2;
-        int top = Math.max(70, this.height / 4);
-        addDrawableChild(ButtonWidget.builder(Text.literal("RAZAS"), b -> open("aetherium:player/races"))
-                .dimensions(centerX - 170, top, 160, 32).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("CLASES"), b -> open("aetherium:player/classes"))
-                .dimensions(centerX + 10, top, 160, 32).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("HABILIDADES"), b -> open("aetherium:player/skills"))
-                .dimensions(centerX - 170, top + 44, 160, 32).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("MISIONES"), b -> open("aetherium:player/quests"))
-                .dimensions(centerX + 10, top + 44, 160, 32).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("CERRAR"), b -> closeToParent())
-                .dimensions(centerX - 80, top + 104, 160, 28).build());
-    }
-
-    private void open(String id) {
-        AetheriumUiBridge.open(this.client, Identifier.of(id));
-    }
-
-    private void closeToParent() {
-        if (this.client != null) this.client.setScreen(parent);
+        this.architect = architect;
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
-        context.fill(0, 0, width, height, 0xD9101020);
-        context.fill(24, 24, width - 24, height - 24, 0xE8201B35);
-        context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 42, 0xFFE6D39A);
-        context.drawCenteredTextWithShadow(textRenderer, "Panel de navegación · versión 0.1.0", width / 2, 60, 0xFFD7D2E8);
+        context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
+        context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
+        context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
+        context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 42, GOLD);
+        context.drawCenteredTextWithShadow(textRenderer,
+                architect ? "CENTRO DE CONTROL DEL ARQUITECTO" : "NEXUS DEL JUGADOR",
+                width / 2, 64, 0xFFFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer,
+                architect ? "Herramientas administrativas · permisos validados por el servidor"
+                        : "El mundo decidirá qué hacer contigo.",
+                width / 2, 82, MUTED);
+
+        String[] labels = architect
+                ? new String[]{"MUNDOS", "ENTIDADES", "NPC", "DIVINIDADES", "RAZAS Y CLASES",
+                    "REINOS", "ECONOMÍA", "MISIONES", "EVENTOS", "SISTEMA"}
+                : new String[]{"RAZAS", "CLASES", "HABILIDADES", "MISIONES", "FACCIONES", "MUNDO"};
+        int columns = 2;
+        int gap = 14;
+        int buttonWidth = Math.min(320, (width - 100 - gap) / columns);
+        int buttonHeight = architect ? 44 : 58;
+        int totalRows = (labels.length + columns - 1) / columns;
+        int totalHeight = totalRows * (buttonHeight + gap) - gap;
+        int startY = Math.max(116, (height - totalHeight) / 2 - 4);
+        int startX = width / 2 - buttonWidth - gap / 2;
+        for (int i = 0; i < labels.length; i++) {
+            int x = startX + (i % columns) * (buttonWidth + gap);
+            int y = startY + (i / columns) * (buttonHeight + gap);
+            drawButton(context, x, y, buttonWidth, buttonHeight, labels[i],
+                    mouseX, mouseY);
+        }
+        drawButton(context, width / 2 - 72, height - 66, 144, 30, "CERRAR", mouseX, mouseY);
         super.render(context, mouseX, mouseY, delta);
+    }
+
+    private void drawButton(DrawContext context, int x, int y, int w, int h,
+                            String label, int mouseX, int mouseY) {
+        boolean hovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
+        int fill = hovered ? 0xFF40334E : 0xFF222237;
+        int edge = hovered ? GOLD : 0xFF665978;
+        context.fill(x, y, x + w, y + h, fill);
+        context.fill(x, y, x + w, y + 2, edge);
+        context.fill(x, y + h - 2, x + w, y + h, edge);
+        context.fill(x, y, x + 2, y + h, edge);
+        context.fill(x + w - 2, y, x + w, y + h, edge);
+        context.drawCenteredTextWithShadow(textRenderer, label, x + w / 2, y + h / 2 - 4,
+                hovered ? GOLD : 0xFFF1ECF7);
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        if (inside(mouseX, mouseY, width / 2 - 72, height - 66, 144, 30)) {
+            if (client != null) client.setScreen(parent);
+            return true;
+        }
+        String[] labels = architect
+                ? new String[]{"MUNDOS", "ENTIDADES", "NPC", "DIVINIDADES", "RAZAS Y CLASES",
+                    "REINOS", "ECONOMÍA", "MISIONES", "EVENTOS", "SISTEMA"}
+                : new String[]{"RAZAS", "CLASES", "HABILIDADES", "MISIONES", "FACCIONES", "MUNDO"};
+        int columns = 2;
+        int gap = 14;
+        int buttonWidth = Math.min(320, (width - 100 - gap) / columns);
+        int buttonHeight = architect ? 44 : 58;
+        int totalRows = (labels.length + columns - 1) / columns;
+        int totalHeight = totalRows * (buttonHeight + gap) - gap;
+        int startY = Math.max(116, (height - totalHeight) / 2 - 4);
+        int startX = width / 2 - buttonWidth - gap / 2;
+        for (int i = 0; i < labels.length; i++) {
+            int x = startX + (i % columns) * (buttonWidth + gap);
+            int y = startY + (i / columns) * (buttonHeight + gap);
+            if (inside(mouseX, mouseY, x, y, buttonWidth, buttonHeight)) {
+                String slug = architect ? architectSlug(labels[i]) : playerSlug(labels[i]);
+                String id = architect ? "aetherium:architect/" + slug : "aetherium:player/" + slug;
+                AetheriumUiBridge.open(client, Identifier.of(id));
+                return true;
+            }
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    private String architectSlug(String label) {
+        return switch (label) {
+            case "RAZAS Y CLASES" -> "races-classes";
+            case "ECONOMÍA" -> "economy";
+            default -> label.toLowerCase().replace(' ', '-');
+        };
+    }
+
+    private String playerSlug(String label) {
+        return switch (label) {
+            case "HABILIDADES" -> "skills";
+            case "MISIONES" -> "quests";
+            default -> label.toLowerCase();
+        };
+    }
+
+    private boolean inside(double mx, double my, int x, int y, int w, int h) {
+        return mx >= x && mx <= x + w && my >= y && my <= y + h;
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (keyCode == 256) {
+            if (client != null) client.setScreen(parent);
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
