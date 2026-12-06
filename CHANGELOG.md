@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- Pasa la pantalla de origen al abrir IMAGENES para que ESC y Cerrar regresen al menú anterior.
+- Mantiene el fallback si la versión instalada de IMAGENES no ofrece el constructor compatible.
+
 ## 0.1.0 - Initial integration scaffold
 - Added Fabric 1.21.4 / Java 21 client mod bootstrap.
 - Added central screen registry and routing API.
