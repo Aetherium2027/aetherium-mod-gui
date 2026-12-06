@@ -100,7 +100,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
         AetheriumUiBridge.register(route, parent -> {
             try {
                 Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumFullScreen");
-                Object screen = screenType.getConstructor(String.class).newInstance(section);
+                Object screen = screenType.getConstructor(Screen.class, String.class).newInstance(parent, section);
                 return (Screen) screen;
             } catch (ReflectiveOperationException | ClassCastException exception) {
                 LOGGER.warn("Could not open IMAGENES category {}; using fallback.", section, exception);
@@ -115,7 +115,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
         AetheriumUiBridge.register("aetherium:player/main", parent -> {
             try {
                 Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumFullScreen");
-                Object screen = screenType.getConstructor().newInstance();
+                Object screen = screenType.getConstructor(Screen.class, String.class).newInstance(parent, "Inicio");
                 return (Screen) screen;
             } catch (ReflectiveOperationException | ClassCastException exception) {
                 LOGGER.warn("AETHERIUM-IMAGENES was detected but its screen could not be opened; using the router fallback.", exception);
