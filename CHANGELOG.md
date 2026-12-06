@@ -17,3 +17,8 @@
 - Replaced vanilla-style buttons with custom full-screen clickable controls.
 - Added separate player and Architect Control Center navigation routes.
 - Added category landing pages for the Architect departments.
+
+
+## 0.2.0
+- Connected the player Races, Classes and Skills routes to the IMAGENES server-backed catalog screens when the module is installed.
+- Preserved category-screen fallback when IMAGENES is absent or cannot be loaded.
