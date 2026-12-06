@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+- Conecta RouterScreen y CategoryScreen al motor visual PACK mediante un puente opcional por reflexión.
+- Mantiene fallback local si PACK no está instalado o su API no está disponible.
+
 ## 0.2.4
 - Declara IMAGENES y PACK como integraciones opcionales en los metadatos Fabric.
 - Conserva las rutas fallback si falta cualquiera de los módulos.
