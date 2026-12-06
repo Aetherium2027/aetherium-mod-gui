@@ -34,6 +34,10 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 parent -> new AetheriumCategoryScreen(parent, "HABILIDADES", "Revisa habilidades, requisitos y progresión."));
         AetheriumUiBridge.register("aetherium:player/quests",
                 parent -> new AetheriumCategoryScreen(parent, "MISIONES", "Tus contratos, aventuras y objetivos."));
+        AetheriumUiBridge.register("aetherium:player/factions",
+                parent -> new AetheriumCategoryScreen(parent, "FACCIONES", "Alianzas, órdenes y grupos del mundo."));
+        AetheriumUiBridge.register("aetherium:player/world",
+                parent -> new AetheriumCategoryScreen(parent, "MUNDO", "Descubre regiones, dimensiones y lugares."));
         AetheriumUiBridge.register("aetherium:architect/worlds",
                 parent -> new AetheriumCategoryScreen(parent, "MUNDOS", "Gestiona dimensiones, regiones y portales."));
         AetheriumUiBridge.register("aetherium:architect/entities",
