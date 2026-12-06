@@ -58,6 +58,11 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 parent -> new AetheriumCategoryScreen(parent, "EVENTOS", "Programa eventos y sucesos del mundo."));
         AetheriumUiBridge.register("aetherium:architect/sistema",
                 parent -> new AetheriumCategoryScreen(parent, "SISTEMA", "Configura módulos, permisos y estado del servidor."));
+        if (FabricLoader.getInstance().isModLoaded("aetherium_imagenes")) {
+            registerImagesCategory("aetherium:player/races", "Razas");
+            registerImagesCategory("aetherium:player/classes", "Clases");
+            registerImagesCategory("aetherium:player/skills", "Habilidades");
+        }
         PayloadTypeRegistry.playS2C().register(AetheriumUiPayload.ID, AetheriumUiPayload.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(AetheriumUiPayload.ID, (payload, context) -> {
             context.client().execute(() -> {
@@ -117,9 +122,6 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 return new AetheriumRouterScreen(parent);
             }
         });
-        registerImagesCategory("aetherium:player/races", "Razas");
-        registerImagesCategory("aetherium:player/classes", "Clases");
-        registerImagesCategory("aetherium:player/skills", "Habilidades");
         LOGGER.info("AETHERIUM-IMAGENES detected; player main route connected.");
     }
 
