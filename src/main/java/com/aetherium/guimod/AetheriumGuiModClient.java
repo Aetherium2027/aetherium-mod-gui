@@ -25,7 +25,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
     public void onInitializeClient() {
         AetheriumUiBridge.register("aetherium:player/main", AetheriumRouterScreen::new);
         registerImagesModuleIfPresent();
-        AetheriumUiBridge.register("aetherium:architect/main", AetheriumRouterScreen::new);
+        AetheriumUiBridge.register("aetherium:architect/main", parent -> new AetheriumRouterScreen(parent, true));
         AetheriumUiBridge.register("aetherium:player/races",
                 parent -> new AetheriumCategoryScreen(parent, "RAZAS", "Explora las razas disponibles en AETHERIUM."));
         AetheriumUiBridge.register("aetherium:player/classes",
@@ -34,6 +34,26 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 parent -> new AetheriumCategoryScreen(parent, "HABILIDADES", "Revisa habilidades, requisitos y progresión."));
         AetheriumUiBridge.register("aetherium:player/quests",
                 parent -> new AetheriumCategoryScreen(parent, "MISIONES", "Tus contratos, aventuras y objetivos."));
+        AetheriumUiBridge.register("aetherium:architect/worlds",
+                parent -> new AetheriumCategoryScreen(parent, "MUNDOS", "Gestiona dimensiones, regiones y portales."));
+        AetheriumUiBridge.register("aetherium:architect/entities",
+                parent -> new AetheriumCategoryScreen(parent, "ENTIDADES", "Administra criaturas, jefes y comportamiento."));
+        AetheriumUiBridge.register("aetherium:architect/npc",
+                parent -> new AetheriumCategoryScreen(parent, "NPC", "Configura personajes, diálogos y rutinas."));
+        AetheriumUiBridge.register("aetherium:architect/divinidades",
+                parent -> new AetheriumCategoryScreen(parent, "DIVINIDADES", "Administra dioses, demonios y panteones."));
+        AetheriumUiBridge.register("aetherium:architect/races-classes",
+                parent -> new AetheriumCategoryScreen(parent, "RAZAS Y CLASES", "Configura linajes, clases y evoluciones."));
+        AetheriumUiBridge.register("aetherium:architect/reinos",
+                parent -> new AetheriumCategoryScreen(parent, "REINOS", "Gestiona territorios, gobiernos y guerras."));
+        AetheriumUiBridge.register("aetherium:architect/economy",
+                parent -> new AetheriumCategoryScreen(parent, "ECONOMÍA", "Controla monedas, mercados y transacciones."));
+        AetheriumUiBridge.register("aetherium:architect/misiones",
+                parent -> new AetheriumCategoryScreen(parent, "MISIONES", "Diseña contratos, campañas y recompensas."));
+        AetheriumUiBridge.register("aetherium:architect/eventos",
+                parent -> new AetheriumCategoryScreen(parent, "EVENTOS", "Programa eventos y sucesos del mundo."));
+        AetheriumUiBridge.register("aetherium:architect/sistema",
+                parent -> new AetheriumCategoryScreen(parent, "SISTEMA", "Configura módulos, permisos y estado del servidor."));
         PayloadTypeRegistry.playS2C().register(AetheriumUiPayload.ID, AetheriumUiPayload.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(AetheriumUiPayload.ID, (payload, context) -> {
             context.client().execute(() -> {
