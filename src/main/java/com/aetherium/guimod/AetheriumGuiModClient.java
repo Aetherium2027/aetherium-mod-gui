@@ -6,6 +6,7 @@ import com.aetherium.guimod.screen.AetheriumRouterScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Identifier;
@@ -28,6 +29,16 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 parent -> new AetheriumCategoryScreen(parent, "HABILIDADES", "Revisa habilidades, requisitos y progresión."));
         AetheriumUiBridge.register("aetherium:player/quests",
                 parent -> new AetheriumCategoryScreen(parent, "MISIONES", "Tus contratos, aventuras y objetivos."));
+        ClientPlayNetworking.registerGlobalReceiver(Identifier.of("aetherium", "ui"),
+                (client, handler, buf, responseSender) -> {
+                    byte action = buf.readByte();
+                    client.execute(() -> {
+                        Identifier target = action == 2
+                                ? Identifier.of("aetherium", "architect/main")
+                                : Identifier.of("aetherium", "player/main");
+                        AetheriumUiBridge.open(client, target);
+                    });
+                });
         openKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aetherium_gui_mod.open",
                 InputUtil.Type.KEYSYM,
