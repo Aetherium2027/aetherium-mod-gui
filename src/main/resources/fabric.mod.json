@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "aetherium_gui_mod",
+  "version": "${version}",
+  "name": "AETHERIUM GUI MOD",
+  "description": "Integrador de interfaces de AETHERIUM para Fabric 1.21.4.",
+  "authors": ["Aetherium2027"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.aetherium.guimod.AetheriumGuiModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
