@@ -1,6 +1,7 @@
 package com.aetherium.guimod.screen;
 
 import com.aetherium.guimod.api.AetheriumUiBridge;
+import com.aetherium.guimod.api.AetheriumPackBridge;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -25,8 +26,10 @@ public final class AetheriumRouterScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
-        context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
-        context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
+        if (!AetheriumPackBridge.panel(context, 22, 22, width - 44, height - 44)) {
+            context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
+            context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
+        }
         context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 42, GOLD);
         context.drawCenteredTextWithShadow(textRenderer,
                 architect ? "CENTRO DE CONTROL DEL ARQUITECTO" : "NEXUS DEL JUGADOR",
@@ -60,6 +63,7 @@ public final class AetheriumRouterScreen extends Screen {
 
     private void drawButton(DrawContext context, int x, int y, int w, int h,
                             String label, int mouseX, int mouseY) {
+        if (AetheriumPackBridge.button(context, textRenderer, x, y, w, h, Text.literal(label), false, mouseX, mouseY)) return;
         boolean hovered = mouseX >= x && mouseX <= x + w && mouseY >= y && mouseY <= y + h;
         int fill = hovered ? 0xFF40334E : 0xFF222237;
         int edge = hovered ? GOLD : 0xFF665978;
