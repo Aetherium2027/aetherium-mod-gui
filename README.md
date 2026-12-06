@@ -2,8 +2,12 @@
 
 Integrador de interfaces para AETHERIUM en Fabric 1.21.4 / Java 21.
 
-Versión actual: `0.2.2`.
+Versión actual: `0.2.3`.
 
-El integrador conserva la pantalla de origen al abrir IMAGENES, de modo que ESC y Cerrar regresan al menú anterior. La integración usa fallback si IMAGENES no está instalado o no ofrece el constructor compatible.
+- Registra rutas estables `aetherium:player/*` y `aetherium:architect/*`.
+- Abre IMAGENES para Razas, Clases y Habilidades cuando está instalado y conserva fallback si falta.
+- Pasa la pantalla de origen para que ESC y Cerrar regresen al menú anterior.
+- IMAGENES puede reutilizar AETHERIUM-PACK como motor visual; el integrador no duplica su renderizador.
+- Recibe la orden de apertura del servidor por `aetherium:ui`; la autorización del panel Arquitecto se valida en Paper antes de enviarla.
 
-Responsabilidad: coordinar apertura, cierre, navegación y registro de pantallas; conectar AETHERIUM-IMAGENES con AETHERIUM-PACK sin duplicar sus responsabilidades.
+GUI-MOD coordina navegación. CONTROLGUI conserva permisos y acciones; IMAGENES presenta catálogos y fichas; PACK dibuja los componentes visuales compartidos.
