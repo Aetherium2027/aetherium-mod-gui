@@ -22,3 +22,7 @@
 ## 0.2.0
 - Connected the player Races, Classes and Skills routes to the IMAGENES server-backed catalog screens when the module is installed.
 - Preserved category-screen fallback when IMAGENES is absent or cannot be loaded.
+
+
+## 0.2.1
+- Fixed registration order so IMAGENES catalog routes are not overwritten by fallback category screens.
