@@ -12,3 +12,8 @@
 - Added category routes and return navigation.
 - Made the A+E shortcut override the inventory action when the chord is pressed.
 - Fixed Gradle metadata and Minecraft input API usage.
+
+## 0.1.2
+- Replaced vanilla-style buttons with custom full-screen clickable controls.
+- Added separate player and Architect Control Center navigation routes.
+- Added category landing pages for the Architect departments.
