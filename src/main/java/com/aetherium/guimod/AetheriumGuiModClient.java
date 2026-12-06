@@ -7,6 +7,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.Identifier;
@@ -20,6 +22,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         AetheriumUiBridge.register("aetherium:player/main", AetheriumRouterScreen::new);
+        registerImagesModuleIfPresent();
         AetheriumUiBridge.register("aetherium:architect/main", AetheriumRouterScreen::new);
         AetheriumUiBridge.register("aetherium:player/races",
                 parent -> new AetheriumCategoryScreen(parent, "RAZAS", "Explora las razas disponibles en AETHERIUM."));
@@ -62,4 +65,22 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
             wasChordDown = chordDown;
         });
     }
+
+    private void registerImagesModuleIfPresent() {
+        if (!FabricLoader.getInstance().isModLoaded("aetherium_imagenes")) return;
+        AetheriumUiBridge.register("aetherium:player/main", parent -> {
+            try {
+                Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumFullScreen");
+                Object screen = screenType.getConstructor().newInstance();
+                return (Screen) screen;
+            } catch (ReflectiveOperationException | ClassCastException exception) {
+                LOGGER.warn("AETHERIUM-IMAGENES was detected but its screen could not be opened; using the router fallback.", exception);
+                return new AetheriumRouterScreen(parent);
+            }
+        });
+        LOGGER.info("AETHERIUM-IMAGENES detected; player main route connected.");
+    }
+
+    private static final org.slf4j.Logger LOGGER =
+            org.slf4j.LoggerFactory.getLogger("aetherium_gui_mod");
 }
