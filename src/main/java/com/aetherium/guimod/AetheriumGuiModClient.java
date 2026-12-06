@@ -1,6 +1,7 @@
 package com.aetherium.guimod;
 
 import com.aetherium.guimod.api.AetheriumUiBridge;
+import com.aetherium.guimod.screen.AetheriumCategoryScreen;
 import com.aetherium.guimod.screen.AetheriumRouterScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -12,13 +13,21 @@ import org.lwjgl.glfw.GLFW;
 
 public final class AetheriumGuiModClient implements ClientModInitializer {
     public static final String MOD_ID = "aetherium_gui_mod";
-    private static KeyBinding openKey;
+    private KeyBinding openKey;
     private boolean wasChordDown;
 
     @Override
     public void onInitializeClient() {
         AetheriumUiBridge.register("aetherium:player/main", AetheriumRouterScreen::new);
         AetheriumUiBridge.register("aetherium:architect/main", AetheriumRouterScreen::new);
+        AetheriumUiBridge.register("aetherium:player/races",
+                parent -> new AetheriumCategoryScreen(parent, "RAZAS", "Explora las razas disponibles en AETHERIUM."));
+        AetheriumUiBridge.register("aetherium:player/classes",
+                parent -> new AetheriumCategoryScreen(parent, "CLASES", "Consulta las clases y sus caminos de evolución."));
+        AetheriumUiBridge.register("aetherium:player/skills",
+                parent -> new AetheriumCategoryScreen(parent, "HABILIDADES", "Revisa habilidades, requisitos y progresión."));
+        AetheriumUiBridge.register("aetherium:player/quests",
+                parent -> new AetheriumCategoryScreen(parent, "MISIONES", "Tus contratos, aventuras y objetivos."));
         openKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.aetherium_gui_mod.open",
                 InputUtil.Type.KEYSYM,
@@ -26,12 +35,17 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 "category.aetherium_gui_mod"
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null || client.currentScreen != null && !(client.currentScreen instanceof AetheriumRouterScreen)) {
+            if (client.player == null) {
                 wasChordDown = false;
                 return;
             }
-            boolean chordDown = openKey.isPressed() && InputUtil.isKeyPressed(client.getWindow(), GLFW.GLFW_KEY_A);
-            if (chordDown && !wasChordDown) {
+            boolean chordDown = openKey.isPressed()
+                    && InputUtil.isKeyPressed(client.getWindow(), GLFW.GLFW_KEY_A);
+            if (chordDown && !wasChordDown
+                    && (client.currentScreen == null
+                    || client.currentScreen instanceof AetheriumRouterScreen
+                    || client.currentScreen instanceof AetheriumCategoryScreen
+                    || client.currentScreen instanceof net.minecraft.client.gui.screen.ingame.InventoryScreen)) {
                 AetheriumUiBridge.open(client, Identifier.of("aetherium", "player/main"));
             }
             wasChordDown = chordDown;
