@@ -91,6 +91,20 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
         });
     }
 
+    private void registerImagesCategory(String route, String section) {
+        AetheriumUiBridge.register(route, parent -> {
+            try {
+                Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumFullScreen");
+                Object screen = screenType.getConstructor(String.class).newInstance(section);
+                return (Screen) screen;
+            } catch (ReflectiveOperationException | ClassCastException exception) {
+                LOGGER.warn("Could not open IMAGENES category {}; using fallback.", section, exception);
+                return new AetheriumCategoryScreen(parent, section.toUpperCase(),
+                        "La categoría se abrirá cuando AETHERIUM-IMAGENES esté disponible.");
+            }
+        });
+    }
+
     private void registerImagesModuleIfPresent() {
         if (!FabricLoader.getInstance().isModLoaded("aetherium_imagenes")) return;
         AetheriumUiBridge.register("aetherium:player/main", parent -> {
@@ -103,6 +117,9 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 return new AetheriumRouterScreen(parent);
             }
         });
+        registerImagesCategory("aetherium:player/races", "Razas");
+        registerImagesCategory("aetherium:player/classes", "Clases");
+        registerImagesCategory("aetherium:player/skills", "Habilidades");
         LOGGER.info("AETHERIUM-IMAGENES detected; player main route connected.");
     }
 
