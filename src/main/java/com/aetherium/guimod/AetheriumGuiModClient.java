@@ -40,7 +40,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 return;
             }
             boolean chordDown = openKey.isPressed()
-                    && InputUtil.isKeyPressed(client.getWindow(), GLFW.GLFW_KEY_A);
+                    && InputUtil.isKeyPressed(client.getWindow().getHandle(), GLFW.GLFW_KEY_A);
             if (chordDown && !wasChordDown
                     && (client.currentScreen == null
                     || client.currentScreen instanceof AetheriumRouterScreen
