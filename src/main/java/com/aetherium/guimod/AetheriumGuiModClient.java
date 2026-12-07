@@ -2,6 +2,7 @@ package com.aetherium.guimod;
 
 import com.aetherium.guimod.api.AetheriumUiBridge;
 import com.aetherium.guimod.screen.AetheriumCategoryScreen;
+import com.aetherium.guimod.screen.AetheriumPlayerMenuScreen;
 import com.aetherium.guimod.screen.AetheriumRouterScreen;
 import com.aetherium.guimod.network.AetheriumUiPayload;
 import net.fabricmc.api.ClientModInitializer;
