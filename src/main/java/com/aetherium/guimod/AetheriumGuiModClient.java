@@ -115,12 +115,19 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
         if (!FabricLoader.getInstance().isModLoaded("aetherium_imagenes")) return;
         AetheriumUiBridge.register("aetherium:player/main", parent -> {
             try {
-                Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumFullScreen");
-                Object screen = screenType.getConstructor(Screen.class, String.class).newInstance(parent, "Inicio");
+                Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumInventoryScreen");
+                Object screen = screenType.getConstructor(Screen.class).newInstance(parent);
                 return (Screen) screen;
             } catch (ReflectiveOperationException | ClassCastException exception) {
-                LOGGER.warn("AETHERIUM-IMAGENES was detected but its screen could not be opened; using the router fallback.", exception);
-                return new AetheriumRouterScreen(parent);
+                LOGGER.warn("AETHERIUM inventory screen could not be opened; falling back to the IMAGENES home screen.", exception);
+                try {
+                    Class<?> screenType = Class.forName("com.aetherium.imagenes.AetheriumFullScreen");
+                    Object screen = screenType.getConstructor(Screen.class, String.class).newInstance(parent, "Inicio");
+                    return (Screen) screen;
+                } catch (ReflectiveOperationException | ClassCastException fallbackException) {
+                    LOGGER.warn("AETHERIUM-IMAGENES fallback screen could not be opened; using the router fallback.", fallbackException);
+                    return new AetheriumRouterScreen(parent);
+                }
             }
         });
         LOGGER.info("AETHERIUM-IMAGENES detected; player main route connected.");
