@@ -41,3 +41,10 @@
 ## 0.2.7
 - Añadido arte de cabecera celestial para jugador y abismal para Arquitecto.
 - El arte es opcional y no bloquea la apertura de los menús si falta el paquete visual.
+
+
+## 0.2.8
+- Añadido Nexus del jugador fallback con tarjetas de navegación y perfil.
+- E abre y cierra el panel AETHERIUM; eliminado el atajo A + E.
+- Se intercepta la acción vanilla de inventario para evitar la doble apertura con E.
+- Añadido registro de mixin cliente y traducciones actualizadas.
