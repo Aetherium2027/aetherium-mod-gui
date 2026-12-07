@@ -48,3 +48,8 @@
 - E abre y cierra el panel AETHERIUM; eliminado el atajo A + E.
 - Se intercepta la acción vanilla de inventario para evitar la doble apertura con E.
 - Añadido registro de mixin cliente y traducciones actualizadas.
+
+
+## 0.2.9
+- Conecta la ruta principal del jugador con el nuevo inventario personalizado de IMAGENES.
+- Mantiene fallback seguro a la pantalla de inicio anterior si el módulo de inventario no está disponible.
