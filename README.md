@@ -2,7 +2,7 @@
 
 Integrador de interfaces para AETHERIUM en Fabric 1.21.4 / Java 21.
 
-Versión actual: `0.2.7`.
+Versión actual: `0.2.8`.
 
 RouterScreen y CategoryScreen usan los paneles y botones del motor AETHERIUM-PACK cuando está instalado; conservan dibujo local de respaldo si falta PACK.
 
@@ -25,3 +25,12 @@ GUI-MOD coordina navegación. CONTROLGUI conserva permisos y acciones; IMAGENES 
 ### 0.2.7
 - Añadida ilustración de cabecera distinta para el Nexus del jugador y el Centro de Control del Arquitecto.
 - El arte se carga desde Aetherium Visual Assets si está instalado; sin ese paquete se mantiene la cabecera y la navegación funcional.
+
+
+## Nexus del jugador y tecla única
+- La tecla E abre el panel principal AETHERIUM; una segunda pulsación desde un panel AETHERIUM lo cierra.
+- La tecla A ya no forma parte del atajo.
+- La acción vanilla de abrir inventario se consume para evitar que se superponga con el Nexus del jugador.
+- Con IMAGENES instalado, la ruta principal abre su panel Inicio; sin IMAGENES, se usa AetheriumPlayerMenuScreen como menú alternativo.
+- El menú alternativo conecta Razas, Clases, Habilidades, Misiones, Facciones, Mundo y Perfil con las rutas registradas.
+- El acceso Arquitecto sigue abriéndose por la orden validada del servidor; E queda reservado para el panel del jugador.
