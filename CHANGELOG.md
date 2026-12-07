@@ -36,3 +36,8 @@
 ## 0.2.6
 - Emblemas diferenciados para las categorías del jugador y del Arquitecto.
 - Sello central y separador ornamental en la cabecera.
+
+
+## 0.2.7
+- Añadido arte de cabecera celestial para jugador y abismal para Arquitecto.
+- El arte es opcional y no bloquea la apertura de los menús si falta el paquete visual.
