@@ -2,7 +2,7 @@
 
 Integrador de interfaces para AETHERIUM en Fabric 1.21.4 / Java 21.
 
-Versión actual: `0.2.8`.
+Versión actual: `0.2.9`.
 
 RouterScreen y CategoryScreen usan los paneles y botones del motor AETHERIUM-PACK cuando está instalado; conservan dibujo local de respaldo si falta PACK.
 
