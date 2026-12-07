@@ -3,6 +3,7 @@ package com.aetherium.guimod.screen;
 import com.aetherium.guimod.api.AetheriumUiBridge;
 import com.aetherium.guimod.api.AetheriumPackBridge;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
@@ -31,6 +32,7 @@ public final class AetheriumRouterScreen extends Screen {
             context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
         }
         drawHeaderSigil(context, width / 2 - 12, 26);
+        drawRouterArtwork(context);
         context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 42, GOLD);
         context.drawCenteredTextWithShadow(textRenderer,
                 architect ? "CENTRO DE CONTROL DEL ARQUITECTO" : "NEXUS DEL JUGADOR",
@@ -65,6 +67,19 @@ public final class AetheriumRouterScreen extends Screen {
         }
         drawButton(context, width / 2 - 72, height - 66, 144, 30, "CERRAR", mouseX, mouseY);
         super.render(context, mouseX, mouseY, delta);
+    }
+
+    private void drawRouterArtwork(DrawContext context) {
+        if (client == null) return;
+        Identifier texture = Identifier.of("aetherium", architect
+                ? "textures/gui/menus/demoniaco_integrado.png"
+                : "textures/gui/menus/celestial_integrado.png");
+        if (client.getResourceManager().getResource(texture).isEmpty()) return;
+        int x = width - 132, y = 26, w = 104, h = 76;
+        context.drawTexture(RenderLayer::getGuiTextured, texture, x, y, 0, 0,
+                w, h, 1747, 1616, 0xF2FFFFFF);
+        context.drawBorder(x - 2, y - 2, w + 4, h + 4, GOLD);
+        context.fill(x - 2, y + h + 1, x + w + 2, y + h + 3, 0x887E79B8);
     }
 
     private void drawHeaderSigil(DrawContext context, int x, int y) {
