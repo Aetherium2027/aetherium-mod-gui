@@ -31,3 +31,8 @@
 
 ## 0.1.0
 - Base Fabric 1.21.4 / Java 21, registro central de pantallas y atajo A+E.
+
+ 
+## 0.2.6
+- Emblemas diferenciados para las categorías del jugador y del Arquitecto.
+- Sello central y separador ornamental en la cabecera.
