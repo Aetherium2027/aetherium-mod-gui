@@ -119,7 +119,7 @@ public final class AetheriumPlayerMenuScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == 256 || keyCode == 69) {
+        if (keyCode == 256) {
             if (client != null) client.setScreen(null);
             return true;
         }
