@@ -93,7 +93,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
 
     private boolean isAetheriumPanel(Screen screen) {
         if (screen == null) return false;
-        if (screen instanceof AetheriumRouterScreen || screen instanceof AetheriumCategoryScreen) return true;
+        if (screen instanceof AetheriumRouterScreen || screen instanceof AetheriumCategoryScreen || screen instanceof AetheriumPlayerMenuScreen) return true;
         return screen.getClass().getName().startsWith("com.aetherium.imagenes.");
     }
 
