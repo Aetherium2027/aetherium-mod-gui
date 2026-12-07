@@ -34,3 +34,9 @@ GUI-MOD coordina navegación. CONTROLGUI conserva permisos y acciones; IMAGENES 
 - Con IMAGENES instalado, la ruta principal abre su panel Inicio; sin IMAGENES, se usa AetheriumPlayerMenuScreen como menú alternativo.
 - El menú alternativo conecta Razas, Clases, Habilidades, Misiones, Facciones, Mundo y Perfil con las rutas registradas.
 - El acceso Arquitecto sigue abriéndose por la orden validada del servidor; E queda reservado para el panel del jugador.
+
+
+### 0.2.9 — Entrada directa al inventario AETHERIUM
+- La ruta `aetherium:player/main` abre primero `AetheriumInventoryScreen` desde IMAGENES.
+- Se mantiene fallback a la portada anterior si la clase de inventario no está disponible.
+- La tecla E continúa centralizada en GUI-MOD: abre/cierra el panel de jugador y no permite que se abra el inventario vanilla.
