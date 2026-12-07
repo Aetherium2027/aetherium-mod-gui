@@ -19,7 +19,6 @@ import org.lwjgl.glfw.GLFW;
 public final class AetheriumGuiModClient implements ClientModInitializer {
     public static final String MOD_ID = "aetherium_gui_mod";
     private KeyBinding openKey;
-    private boolean wasChordDown;
 
     @Override
     public void onInitializeClient() {
@@ -38,6 +37,8 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 parent -> new AetheriumCategoryScreen(parent, "FACCIONES", "Alianzas, órdenes y grupos del mundo."));
         AetheriumUiBridge.register("aetherium:player/world",
                 parent -> new AetheriumCategoryScreen(parent, "MUNDO", "Descubre regiones, dimensiones y lugares."));
+        AetheriumUiBridge.register("aetherium:player/profile",
+                parent -> new AetheriumCategoryScreen(parent, "PERFIL", "Tu identidad, atributos y progreso en AETHERIUM."));
         AetheriumUiBridge.register("aetherium:architect/worlds",
                 parent -> new AetheriumCategoryScreen(parent, "MUNDOS", "Gestiona dimensiones, regiones y portales."));
         AetheriumUiBridge.register("aetherium:architect/entities",
@@ -79,21 +80,20 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 "category.aetherium_gui_mod"
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null) {
-                wasChordDown = false;
-                return;
-            }
-            boolean chordDown = openKey.isPressed()
-                    && InputUtil.isKeyPressed(client.getWindow().getHandle(), GLFW.GLFW_KEY_A);
-            if (chordDown && !wasChordDown
-                    && (client.currentScreen == null
-                    || client.currentScreen instanceof AetheriumRouterScreen
-                    || client.currentScreen instanceof AetheriumCategoryScreen
-                    || client.currentScreen instanceof net.minecraft.client.gui.screen.ingame.InventoryScreen)) {
+            if (client.player == null) return;
+            if (!openKey.wasPressed()) return;
+            if (isAetheriumPanel(client.currentScreen)) {
+                client.setScreen(null);
+            } else if (client.currentScreen == null) {
                 AetheriumUiBridge.open(client, Identifier.of("aetherium", "player/main"));
             }
-            wasChordDown = chordDown;
         });
+    }
+
+    private boolean isAetheriumPanel(Screen screen) {
+        if (screen == null) return false;
+        if (screen instanceof AetheriumRouterScreen || screen instanceof AetheriumCategoryScreen) return true;
+        return screen.getClass().getName().startsWith("com.aetherium.imagenes.");
     }
 
     private void registerImagesCategory(String route, String section) {
