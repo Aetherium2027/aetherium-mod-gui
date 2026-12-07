@@ -22,7 +22,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        AetheriumUiBridge.register("aetherium:player/main", AetheriumRouterScreen::new);
+        AetheriumUiBridge.register("aetherium:player/main", AetheriumPlayerMenuScreen::new);
         registerImagesModuleIfPresent();
         AetheriumUiBridge.register("aetherium:architect/main", parent -> new AetheriumRouterScreen(parent, true));
         AetheriumUiBridge.register("aetherium:player/races",
