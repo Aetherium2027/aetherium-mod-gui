@@ -30,6 +30,7 @@ public final class AetheriumRouterScreen extends Screen {
             context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
             context.fill(22, 22, width - 22, 25, 0xFFE6C77A);
         }
+        drawHeaderSigil(context, width / 2 - 12, 26);
         context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 42, GOLD);
         context.drawCenteredTextWithShadow(textRenderer,
                 architect ? "CENTRO DE CONTROL DEL ARQUITECTO" : "NEXUS DEL JUGADOR",
@@ -38,6 +39,7 @@ public final class AetheriumRouterScreen extends Screen {
                 architect ? "Herramientas administrativas · permisos validados por el servidor"
                         : "El mundo decidirá qué hacer contigo.",
                 width / 2, 82, MUTED);
+        context.fill(width / 2 - 190, 98, width / 2 + 190, 99, 0x887E79B8);
 
         String[] labels = architect
                 ? new String[]{"MUNDOS", "ENTIDADES", "NPC", "DIVINIDADES", "RAZAS Y CLASES",
@@ -56,9 +58,33 @@ public final class AetheriumRouterScreen extends Screen {
             int y = startY + (i / columns) * (buttonHeight + gap);
             drawButton(context, x, y, buttonWidth, buttonHeight, labels[i],
                     mouseX, mouseY);
+            String[] playerGlyphs = {"◇", "⚔", "✧", "▤", "♜", "◎"};
+            String[] architectGlyphs = {"✥", "♜", "♟", "✦", "◇", "♛", "◈", "▤", "✧", "⚙"};
+            drawMenuEmblem(context, x + 10, y + (buttonHeight - 26) / 2, 26, i,
+                    architect ? architectGlyphs[i] : playerGlyphs[i]);
         }
         drawButton(context, width / 2 - 72, height - 66, 144, 30, "CERRAR", mouseX, mouseY);
         super.render(context, mouseX, mouseY, delta);
+    }
+
+    private void drawHeaderSigil(DrawContext context, int x, int y) {
+        context.fill(x, y, x + 24, y + 24, 0xE91B1A2D);
+        context.fill(x, y, x + 24, y + 2, GOLD);
+        context.fill(x, y + 22, x + 24, y + 24, GOLD);
+        context.fill(x, y, x + 2, y + 24, GOLD);
+        context.fill(x + 22, y, x + 24, y + 24, GOLD);
+        context.drawCenteredTextWithShadow(textRenderer, "✦", x + 12, y + 7, GOLD);
+    }
+
+    private void drawMenuEmblem(DrawContext context, int x, int y, int size, int index, String glyph) {
+        int[] accents = {0xFFBFA4F2, 0xFF72C9B5, 0xFFE5B96C, 0xFF91A9E8, 0xFFC88B9F};
+        int accent = accents[Math.floorMod(index, accents.length)];
+        context.fill(x, y, x + size, y + size, 0xE91B1A2D);
+        context.fill(x, y, x + size, y + 2, accent);
+        context.fill(x, y + size - 2, x + size, y + size, accent);
+        context.fill(x, y, x + 2, y + size, accent);
+        context.fill(x + size - 2, y, x + size, y + size, accent);
+        context.drawCenteredTextWithShadow(textRenderer, glyph, x + size / 2, y + size / 2 - 4, accent);
     }
 
     private void drawButton(DrawContext context, int x, int y, int w, int h,
