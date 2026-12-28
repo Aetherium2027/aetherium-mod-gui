@@ -115,7 +115,7 @@ public final class AetheriumPlayerMenuScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     private boolean inside(double mx, double my, int x, int y, int w, int h) {
