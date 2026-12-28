@@ -4,7 +4,7 @@ import com.aetherium.guimod.api.AetheriumPackBridge;
 import com.aetherium.guimod.api.AetheriumUiBridge;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -22,7 +22,9 @@ public final class AetheriumPlayerMenuScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = (int) context.mouseX();
+        int mouseY = (int) context.mouseY();
         context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
         if (!AetheriumPackBridge.panel(context, 18, 18, width - 36, height - 36)) {
             context.fill(18, 18, width - 18, height - 18, 0xEE171629);
@@ -50,7 +52,7 @@ public final class AetheriumPlayerMenuScreen extends Screen {
         }
         drawButton(context, width / 2 - 92, height - 62, 184, 30, "PERFIL DEL VIAJERO", mouseX, mouseY);
         context.centeredText(font, "Pulsa E para cerrar", width / 2, height - 25, MUTED);
-        super.render(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     private void drawArtwork(GuiGraphicsExtractor context) {
@@ -91,8 +93,11 @@ public final class AetheriumPlayerMenuScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        int button = event.button();
+        if (button != 0) return super.mouseClicked(event, doubleClick);
         if (inside(mouseX, mouseY, width / 2 - 92, height - 62, 184, 30)) {
             AetheriumUiBridge.open(minecraft, Identifier.fromNamespaceAndPath("aetherium", "player/profile"));
             return true;
@@ -118,12 +123,13 @@ public final class AetheriumPlayerMenuScreen extends Screen {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        int keyCode = event.key();
         if (keyCode == 256) {
             if (minecraft != null) minecraft.setScreenAndShow(null);
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override
