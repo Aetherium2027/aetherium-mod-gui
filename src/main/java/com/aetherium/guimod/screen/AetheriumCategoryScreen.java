@@ -46,7 +46,7 @@ public final class AetheriumCategoryScreen extends Screen {
         context.fill(width / 2 - 72, height - 38, width / 2 + 72, height - 36, edge);
         context.centeredText(font, "VOLVER", width / 2, height - 56,
                 hovered ? 0xFFE6C77A : 0xFFF1ECF7);
-        super.render(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     @Override
