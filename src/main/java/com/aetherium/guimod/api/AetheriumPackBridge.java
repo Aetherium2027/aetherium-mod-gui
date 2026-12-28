@@ -2,15 +2,15 @@ package com.aetherium.guimod.api;
 
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import java.lang.reflect.Method;
 
 /** Optional renderer bridge: GUI-MOD uses PACK when present and keeps a local fallback. */
 public final class AetheriumPackBridge {
-    private static final Method PANEL = find("panel", GuiGraphics.class,
+    private static final Method PANEL = find("panel", GuiGraphicsExtractor.class,
             int.class, int.class, int.class, int.class);
-    private static final Method BUTTON = find("button", GuiGraphics.class, Font.class,
+    private static final Method BUTTON = find("button", GuiGraphicsExtractor.class, Font.class,
             int.class, int.class, int.class, int.class, Component.class, boolean.class, int.class, int.class);
 
     private AetheriumPackBridge() { }
@@ -24,7 +24,7 @@ public final class AetheriumPackBridge {
         }
     }
 
-    public static boolean panel(GuiGraphics context, int x, int y, int width, int height) {
+    public static boolean panel(GuiGraphicsExtractor context, int x, int y, int width, int height) {
         if (PANEL == null) return false;
         try {
             PANEL.invoke(null, context, x, y, width, height);
@@ -34,7 +34,7 @@ public final class AetheriumPackBridge {
         }
     }
 
-    public static boolean button(GuiGraphics context, Font renderer, int x, int y,
+    public static boolean button(GuiGraphicsExtractor context, Font renderer, int x, int y,
                                  int width, int height, Component label, boolean selected,
                                  int mouseX, int mouseY) {
         if (BUTTON == null) return false;
