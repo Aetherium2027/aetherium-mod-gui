@@ -4,7 +4,6 @@ import com.aetherium.guimod.api.AetheriumUiBridge;
 import com.aetherium.guimod.screen.AetheriumCategoryScreen;
 import com.aetherium.guimod.screen.AetheriumPlayerMenuScreen;
 import com.aetherium.guimod.screen.AetheriumRouterScreen;
-import com.mojang.blaze3d.platform.InputConstants;
 import com.aetherium.guimod.network.AetheriumUiPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -73,12 +72,7 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
                 AetheriumUiBridge.open(context.client(), target);
             });
         });
-        openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.aetherium_gui_mod.open",
-                InputConstants.Type.KEYSYM,
-                69,
-                "category.aetherium_gui_mod"
-        ));
+        openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.aetherium_gui_mod.open", 69, KeyMapping.Category.MISC));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
             if (!openKey.consumeClick()) return;
