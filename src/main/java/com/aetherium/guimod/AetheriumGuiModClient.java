@@ -83,9 +83,9 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
             if (!openKey.consumeClick()) return;
-            if (isAetheriumPanel(client.currentScreen)) {
+            if (isAetheriumPanel(client.screen)) {
                 client.setScreenAndShow(null);
-            } else if (client.currentScreen == null) {
+            } else if (client.screen == null) {
                 AetheriumUiBridge.open(client, Identifier.fromNamespaceAndPath("aetherium", "player/main"));
             }
         });
