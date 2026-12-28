@@ -8,13 +8,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.aetherium.guimod.network.AetheriumUiPayload;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public final class AetheriumGuiModClient implements ClientModInitializer {
@@ -65,28 +65,28 @@ public final class AetheriumGuiModClient implements ClientModInitializer {
             registerImagesCategory("aetherium:player/classes", "Clases");
             registerImagesCategory("aetherium:player/skills", "Habilidades");
         }
-        PayloadTypeRegistry.playS2C().register(AetheriumUiPayload.ID, AetheriumUiPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(AetheriumUiPayload.ID, AetheriumUiPayload.CODEC);
         ClientPlayNetworking.registerGlobalReceiver(AetheriumUiPayload.ID, (payload, context) -> {
             context.client().execute(() -> {
-                ResourceLocation target = payload.action() == 2
-                        ? ResourceLocation.fromNamespaceAndPath("aetherium", "architect/main")
-                        : ResourceLocation.fromNamespaceAndPath("aetherium", "player/main");
+                Identifier target = payload.action() == 2
+                        ? Identifier.fromNamespaceAndPath("aetherium", "architect/main")
+                        : Identifier.fromNamespaceAndPath("aetherium", "player/main");
                 AetheriumUiBridge.open(context.client(), target);
             });
         });
-        openKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.aetherium_gui_mod.open",
                 InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_E,
+                69,
                 "category.aetherium_gui_mod"
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
             if (!openKey.consumeClick()) return;
             if (isAetheriumPanel(client.currentScreen)) {
-                client.setScreen(null);
+                client.setScreenAndShow(null);
             } else if (client.currentScreen == null) {
-                AetheriumUiBridge.open(client, ResourceLocation.fromNamespaceAndPath("aetherium", "player/main"));
+                AetheriumUiBridge.open(client, Identifier.fromNamespaceAndPath("aetherium", "player/main"));
             }
         });
     }
