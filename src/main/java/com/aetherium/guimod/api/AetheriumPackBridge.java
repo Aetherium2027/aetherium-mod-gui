@@ -1,18 +1,17 @@
 package com.aetherium.guimod.api;
 
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.font.TextRenderer;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.text.Text;
-
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import java.lang.reflect.Method;
 
 /** Optional renderer bridge: GUI-MOD uses PACK when present and keeps a local fallback. */
 public final class AetheriumPackBridge {
-    private static final Method PANEL = find("panel", DrawContext.class,
+    private static final Method PANEL = find("panel", GuiGraphics.class,
             int.class, int.class, int.class, int.class);
-    private static final Method BUTTON = find("button", DrawContext.class, TextRenderer.class,
-            int.class, int.class, int.class, int.class, Text.class, boolean.class, int.class, int.class);
+    private static final Method BUTTON = find("button", GuiGraphics.class, Font.class,
+            int.class, int.class, int.class, int.class, Component.class, boolean.class, int.class, int.class);
 
     private AetheriumPackBridge() { }
 
@@ -25,7 +24,7 @@ public final class AetheriumPackBridge {
         }
     }
 
-    public static boolean panel(DrawContext context, int x, int y, int width, int height) {
+    public static boolean panel(GuiGraphics context, int x, int y, int width, int height) {
         if (PANEL == null) return false;
         try {
             PANEL.invoke(null, context, x, y, width, height);
@@ -35,8 +34,8 @@ public final class AetheriumPackBridge {
         }
     }
 
-    public static boolean button(DrawContext context, TextRenderer renderer, int x, int y,
-                                 int width, int height, Text label, boolean selected,
+    public static boolean button(GuiGraphics context, Font renderer, int x, int y,
+                                 int width, int height, Component label, boolean selected,
                                  int mouseX, int mouseY) {
         if (BUTTON == null) return false;
         try {

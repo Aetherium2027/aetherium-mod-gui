@@ -2,11 +2,11 @@ package com.aetherium.guimod.screen;
 
 import com.aetherium.guimod.api.AetheriumPackBridge;
 import com.aetherium.guimod.api.AetheriumUiBridge;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 public final class AetheriumPlayerMenuScreen extends Screen {
     private static final int GOLD = 0xFFE6C77A;
@@ -17,12 +17,12 @@ public final class AetheriumPlayerMenuScreen extends Screen {
     private final Screen parent;
 
     public AetheriumPlayerMenuScreen(Screen parent) {
-        super(Text.literal("AETHERIUM · NEXUS DEL JUGADOR"));
+        super(Component.literal("AETHERIUM · NEXUS DEL JUGADOR"));
         this.parent = parent;
     }
 
     @Override
-    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+    public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
         if (!AetheriumPackBridge.panel(context, 18, 18, width - 36, height - 36)) {
             context.fill(18, 18, width - 18, height - 18, 0xEE171629);
@@ -30,9 +30,9 @@ public final class AetheriumPlayerMenuScreen extends Screen {
             context.fill(18, height - 21, width - 18, height - 18, GOLD);
         }
         drawArtwork(context);
-        context.drawCenteredTextWithShadow(textRenderer, "A E T H E R I U M", width / 2, 35, GOLD);
-        context.drawCenteredTextWithShadow(textRenderer, "NEXUS DEL JUGADOR", width / 2, 57, 0xFFFFFFFF);
-        context.drawCenteredTextWithShadow(textRenderer,
+        context.drawCenteredString(font, "A E T H E R I U M", width / 2, 35, GOLD);
+        context.drawCenteredString(font, "NEXUS DEL JUGADOR", width / 2, 57, 0xFFFFFFFF);
+        context.drawCenteredString(font,
                 "Tu camino comienza aquí · El mundo decidirá qué hacer contigo.",
                 width / 2, 75, MUTED);
         context.fill(width / 2 - 190, 91, width / 2 + 190, 92, 0x887E79B8);
@@ -49,20 +49,20 @@ public final class AetheriumPlayerMenuScreen extends Screen {
             drawCard(context, x, y, cardWidth, cardHeight, i, mouseX, mouseY);
         }
         drawButton(context, width / 2 - 92, height - 62, 184, 30, "PERFIL DEL VIAJERO", mouseX, mouseY);
-        context.drawCenteredTextWithShadow(textRenderer, "Pulsa E para cerrar", width / 2, height - 25, MUTED);
+        context.drawCenteredString(font, "Pulsa E para cerrar", width / 2, height - 25, MUTED);
         super.render(context, mouseX, mouseY, delta);
     }
 
-    private void drawArtwork(DrawContext context) {
-        if (client == null) return;
-        Identifier texture = Identifier.of("aetherium", "textures/gui/menus/celestial_integrado.png");
-        if (client.getResourceManager().getResource(texture).isEmpty()) return;
+    private void drawArtwork(GuiGraphics context) {
+        if (minecraft == null) return;
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("aetherium", "textures/gui/menus/celestial_integrado.png");
+        if (minecraft.getResourceManager().getResource(texture).isEmpty()) return;
         int w = 74, h = 62, x = width / 2 - 37, y = 100;
-        context.drawTexture(RenderLayer::getGuiTextured, texture, x, y, 0, 0, w, h, 1747, 1616, 0xF2FFFFFF);
-        context.drawBorder(x - 2, y - 2, w + 4, h + 4, GOLD);
+        context.blit(RenderType::guiTextured, texture, x, y, 0, 0, w, h, 1747, 1616, 0xF2FFFFFF);
+        context.renderOutline(x - 2, y - 2, w + 4, h + 4, GOLD);
     }
 
-    private void drawCard(DrawContext context, int x, int y, int w, int h, int index, int mouseX, int mouseY) {
+    private void drawCard(GuiGraphics context, int x, int y, int w, int h, int index, int mouseX, int mouseY) {
         boolean hover = inside(mouseX, mouseY, x, y, w, h);
         int[] accents = {0xFFBFA4F2, 0xFF72C9B5, 0xFFE5B96C, 0xFF91A9E8, 0xFFC88B9F, 0xFF8FB7CE};
         int accent = accents[index];
@@ -72,14 +72,14 @@ public final class AetheriumPlayerMenuScreen extends Screen {
         context.fill(x, y, x + 2, y + h, accent);
         int iconX = x + 12, iconY = y + 12;
         context.fill(iconX, iconY, iconX + 34, iconY + 34, 0xFF171629);
-        context.drawBorder(iconX, iconY, 34, 34, accent);
-        context.drawCenteredTextWithShadow(textRenderer, GLYPHS[index], iconX + 17, iconY + 11, accent);
-        context.drawTextWithShadow(textRenderer, LABELS[index], x + 58, y + h / 2 - 4, hover ? GOLD : 0xFFF1ECF7);
-        context.drawTextWithShadow(textRenderer, "ABRIR SECCIÓN", x + 58, y + h / 2 + 10, MUTED);
+        context.renderOutline(iconX, iconY, 34, 34, accent);
+        context.drawCenteredString(font, GLYPHS[index], iconX + 17, iconY + 11, accent);
+        context.drawString(font, LABELS[index], x + 58, y + h / 2 - 4, hover ? GOLD : 0xFFF1ECF7);
+        context.drawString(font, "ABRIR SECCIÓN", x + 58, y + h / 2 + 10, MUTED);
         if (hover) context.fill(x + w - 4, y + 6, x + w - 2, y + h - 6, GOLD);
     }
 
-    private void drawButton(DrawContext context, int x, int y, int w, int h, String label, int mouseX, int mouseY) {
+    private void drawButton(GuiGraphics context, int x, int y, int w, int h, String label, int mouseX, int mouseY) {
         boolean hover = inside(mouseX, mouseY, x, y, w, h);
         context.fill(x, y, x + w, y + h, hover ? 0xFF40334E : 0xFF222237);
         int edge = hover ? GOLD : 0xFF665978;
@@ -87,14 +87,14 @@ public final class AetheriumPlayerMenuScreen extends Screen {
         context.fill(x, y + h - 2, x + w, y + h, edge);
         context.fill(x, y, x + 2, y + h, edge);
         context.fill(x + w - 2, y, x + w, y + h, edge);
-        context.drawCenteredTextWithShadow(textRenderer, label, x + w / 2, y + h / 2 - 4, hover ? GOLD : 0xFFF1ECF7);
+        context.drawCenteredString(font, label, x + w / 2, y + h / 2 - 4, hover ? GOLD : 0xFFF1ECF7);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
         if (inside(mouseX, mouseY, width / 2 - 92, height - 62, 184, 30)) {
-            AetheriumUiBridge.open(client, Identifier.of("aetherium", "player/profile"));
+            AetheriumUiBridge.open(minecraft, ResourceLocation.fromNamespaceAndPath("aetherium", "player/profile"));
             return true;
         }
         int columns = width < 700 ? 2 : 3, gap = 12, available = Math.min(width - 100, 760);
@@ -106,7 +106,7 @@ public final class AetheriumPlayerMenuScreen extends Screen {
             int x = startX + (i % columns) * (cardWidth + gap);
             int y = startY + (i / columns) * (cardHeight + gap);
             if (inside(mouseX, mouseY, x, y, cardWidth, cardHeight)) {
-                AetheriumUiBridge.open(client, Identifier.of("aetherium", "player/" + ROUTES[i]));
+                AetheriumUiBridge.open(minecraft, ResourceLocation.fromNamespaceAndPath("aetherium", "player/" + ROUTES[i]));
                 return true;
             }
         }
@@ -120,12 +120,12 @@ public final class AetheriumPlayerMenuScreen extends Screen {
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (keyCode == 256) {
-            if (client != null) client.setScreen(null);
+            if (minecraft != null) minecraft.setScreen(null);
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
     @Override
-    public boolean shouldPause() { return false; }
+    public boolean isPauseScreen() { return false; }
 }

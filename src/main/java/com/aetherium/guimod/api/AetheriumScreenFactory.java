@@ -1,6 +1,6 @@
 package com.aetherium.guimod.api;
 
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 
 @FunctionalInterface
 public interface AetheriumScreenFactory {
