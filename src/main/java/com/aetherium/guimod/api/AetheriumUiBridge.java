@@ -23,13 +23,13 @@ public final class AetheriumUiBridge {
         if (client == null) return;
         AetheriumScreenFactory factory = SCREENS.get(id);
         if (factory == null) {
-            client.setScreenAndShow(new com.aetherium.guimod.screen.AetheriumRouterScreen(client.screen));
+            client.gui.setScreen(new com.aetherium.guimod.screen.AetheriumRouterScreen(client.gui.screen()));
             return;
         }
-        client.setScreenAndShow(factory.create(client.screen));
+        client.gui.setScreen(factory.create(client.gui.screen()));
     }
 
     public static void close(Minecraft client) {
-        if (client != null) client.setScreenAndShow(null);
+        if (client != null) client.gui.setScreen(null);
     }
 }
