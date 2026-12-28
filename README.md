@@ -1,6 +1,6 @@
 # AETHERIUM GUI MOD
 
-Integrador de interfaces para AETHERIUM en Fabric 1.21.4 / Java 21.
+Integrador de interfaces para AETHERIUM en Fabric 26.4.1 / Java 25.
 
 Versión actual: `0.2.8`.
 
