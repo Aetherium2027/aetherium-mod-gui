@@ -18,7 +18,9 @@ public final class AetheriumCategoryScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = (int) context.mouseX();
+        int mouseY = (int) context.mouseY();
         context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
         if (!AetheriumPackBridge.panel(context, 22, 22, width - 44, height - 44)) {
             context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
@@ -34,7 +36,7 @@ public final class AetheriumCategoryScreen extends Screen {
                 && mouseY >= height - 66 && mouseY <= height - 36;
         if (AetheriumPackBridge.button(context, font, width / 2 - 72, height - 66,
                 144, 30, Component.literal("VOLVER"), false, mouseX, mouseY)) {
-            super.render(context, mouseX, mouseY, delta);
+            super.extractRenderState(context);
             return;
         }
         int edge = hovered ? 0xFFE6C77A : 0xFF665978;
@@ -48,22 +50,26 @@ public final class AetheriumCategoryScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x();
+        double mouseY = event.y();
+        int button = event.button();
         if (button == 0 && mouseX >= width / 2 - 72 && mouseX <= width / 2 + 72
                 && mouseY >= height - 66 && mouseY <= height - 36) {
             if (minecraft != null) minecraft.setScreenAndShow(parent);
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
+        int keyCode = event.key();
         if (keyCode == 256) {
             if (minecraft != null) minecraft.setScreenAndShow(parent);
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(event);
     }
 
     @Override
