@@ -3,7 +3,7 @@
   "id": "aetherium_gui_mod",
   "version": "${version}",
   "name": "AETHERIUM GUI MOD",
-  "description": "Integrador de interfaces de AETHERIUM para Fabric 1.21.4.",
+  "description": "Integrador de interfaces de AETHERIUM para Fabric 26.4.1.",
   "authors": [
     "Aetherium2027"
   ],
@@ -18,9 +18,9 @@
     "aetherium_pack": "*"
   },
   "depends": {
-    "fabricloader": ">=0.16.10",
-    "minecraft": "~1.21.4",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
     "fabric-api": "*"
   },
   "mixins": [
