@@ -3,7 +3,7 @@ package com.aetherium.guimod.screen;
 import com.aetherium.guimod.api.AetheriumUiBridge;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import com.aetherium.guimod.api.AetheriumPackBridge;
@@ -26,6 +26,8 @@ public final class AetheriumRouterScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = (int) context.mouseX();
+        int mouseY = (int) context.mouseY();
         context.fillGradient(0, 0, width, height, 0xFF17162B, 0xFF080A14);
         if (!AetheriumPackBridge.panel(context, 22, 22, width - 44, height - 44)) {
             context.fill(22, 22, width - 22, height - 22, 0xE91A1A2D);
@@ -149,7 +151,7 @@ public final class AetheriumRouterScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 
     private String architectSlug(String label) {
