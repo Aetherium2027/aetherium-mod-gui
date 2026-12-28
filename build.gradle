@@ -1,32 +1,16 @@
-plugins {
-    id 'net.fabricmc.fabric-loom' version '1.20-SNAPSHOT'
-}
-
+plugins { id 'net.fabricmc.fabric-loom' version "${loom_version}" }
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
-
 repositories { mavenCentral() }
-
 loom {
-    mixin {
-        defaultRefmapName = "aetherium_gui_mod.refmap.json"
-    }
+    mixin { defaultRefmapName = "aetherium_gui_mod.refmap.json" }
 }
-
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     annotationProcessor "net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7"
 }
-
-processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand(version: project.version) }
-}
-
-java {
-    toolchain { languageVersion = JavaLanguageVersion.of(25) }
-    withSourcesJar()
-}
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand(version: project.version) } }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) }; withSourcesJar() }
